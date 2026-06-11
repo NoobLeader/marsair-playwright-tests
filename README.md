@@ -81,15 +81,6 @@ bugs below were found.
    the validation exists — it just misses these two cases.
    Failing tests: the two `rejects the schedule when...` tests.
 
-5. **Server errors on scripted requests (observation, not a confirmed
-   bug).** While probing with curl we got raw "Internal Server Error"
-   pages, even for valid searches. The same searches work fine in a real
-   browser and the missing-date tests all pass, and the 500s lined up with
-   bursts of rapid requests. So this looks like rate limiting of
-   non-browser clients rather than a form bug — noted here in case an
-   interviewer asks, but we wouldn't report it as a defect without more
-   evidence.
-
 ## Questions for the team (spec is silent, behaviour observed)
 
 Found via the `input robustness` test group and `scripts/probe-promo-inputs.js`.
