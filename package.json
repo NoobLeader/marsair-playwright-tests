@@ -1,0 +1,18 @@
+{
+  "name": "marsair-playwright-tests",
+  "version": "1.0.0",
+  "description": "Playwright test suite for the MarsAir QA exercise",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "keywords": [],
+  "author": "Damorn Udomchaiporn",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.9.3"
+  }
+}
