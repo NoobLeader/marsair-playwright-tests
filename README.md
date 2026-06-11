@@ -4,6 +4,16 @@ Automated UI tests for the MarsAir QA exercise
 (https://marsair.recruiting.thoughtworks.net/damorn_udomchaiporn), covering the
 four user stories in the [problem definition](https://marsair.recruiting.thoughtworks.net/mission.html).
 
+## My approach
+
+I read the four user stories first, then did an exploratory pass in the
+browser to learn how the app actually behaves. From there I automated the
+written acceptance criteria as Playwright tests, so every deviation from the
+spec surfaces as a failing test rather than a note in a document. Where the
+spec is silent I didn't guess an expected behaviour — those observations are
+logged as questions for the team instead of bugs. The full test case list is
+in [TEST-CASES.md](TEST-CASES.md).
+
 ## How to run
 
 ```bash
@@ -53,7 +63,7 @@ bugs below were found.
    Call 0800 MARSAIR to book!". A small difference, but customers calling
    "0800 MARSAIR" are following copy the spec never approved.
    Failing test: `a trip with available seats shows the exact message from
-   the spec`.
+   the spec`. Filed in the MarsAir issue tracker as **issue #7**.
 
 2. **Valid promo codes get rejected when their check digit wraps past 10
    (story #2).** The check digit should be the sum of the other digits
@@ -63,7 +73,8 @@ bugs below were found.
    digit is 0). Codes that stay under 10 work fine at every discount level
    from 10% to 90%, which is how we narrowed it down to the modulo.
    Failing tests: `applies the spec example code JJ5-OPQ-320` and
-   `applies a valid code whose check digit wraps via modulo 10`.
+   `applies a valid code whose check digit wraps via modulo 10`. Filed in
+   the MarsAir issue tracker as **issue #3**.
 
 3. **No promo feedback at all on sold-out searches (story #2).** Enter any
    code, valid or invalid, on a trip with no seats and the page says
@@ -72,6 +83,7 @@ bugs below were found.
    bug 2 for a while: our first promo tests ran against a sold-out trip
    and saw no feedback, which looked like the whole feature was broken.
    Failing test: `shows promo feedback even when the trip is sold out`.
+   Filed in the MarsAir issue tracker as **issue #8**.
 
 4. **Impossible schedules are accepted (story #4).** Booking a return on
    the same flight as the departure (July → July), or before the departure
@@ -79,7 +91,8 @@ bugs below were found.
    wants "Unfortunately, this schedule is not possible. Please try again."
    Oddly, the six-month case (July → December) *is* rejected correctly, so
    the validation exists — it just misses these two cases.
-   Failing tests: the two `rejects the schedule when...` tests.
+   Failing tests: the two `rejects the schedule when...` tests. Filed in
+   the MarsAir issue tracker as **issue #2**.
 
 ## Questions for the team (spec is silent, behaviour observed)
 
